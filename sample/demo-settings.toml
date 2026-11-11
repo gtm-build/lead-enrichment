@@ -1,0 +1,46 @@
+# Settings for the offline demo: python -m leadenrich demo
+# Every company, site, person and address in this folder is invented. The demo calls no vendor.
+
+[run]
+folder = "../runs/demo"
+companies_csv = "companies.csv"
+own_contacts_csv = "own-contacts.csv"
+reviews_json = "reviews.json"
+holdout_brands = ["Megacorp"]
+env_file = ""
+
+[market]
+location_code = 1          # offline demo only; a real run needs your country's DataForSEO location code
+language_code = "en"
+country = "Exampleland"
+default_city = "Sampletown"
+
+[controls]
+maps_positive_keyword = "Example Bank Head Office Sampletown"
+maps_positive_name = "Example Bank"
+verify_known_good = "you@example.com"
+lemlist_known_lead = "info@example.test"
+
+[crawl]
+gap_seconds = 0
+keep_example_domains = true   # the invented sites live on reserved example domains
+
+[[sectors]]
+label = "Accounting"
+name_pattern = '\b(accounting|accountants?|bookkeeping|audit)\b'
+category_words = ["accounting", "accountant", "bookkeeping"]
+
+[[sectors]]
+label = "Real estate"
+name_pattern = '\b(realty|real estate|properties|homes)\b'
+category_words = ["real estate"]
+
+[[sectors]]
+label = "Legal"
+name_pattern = '\b(legal|law|solicitors?)\b'
+category_words = ["law firm", "lawyer"]
+
+[[sectors]]
+label = "Health"
+name_pattern = '\b(dental|clinic|medical)\b'
+category_words = ["dentist", "clinic"]

@@ -1,0 +1,55 @@
+# Copy this file to settings.toml and fill it in. Paths are read relative to this file.
+# Every list in [names] and [choose] has a default in leadenrich/config.py; set one here only to change it.
+
+[run]
+folder = "runs/first-run"                 # every step writes its files here
+companies_csv = "lists/companies.csv"     # needs a "company" column; "city", "website", "sector" are used when present
+own_contacts_csv = ""                     # optional: company, email, contact_person, sector
+reviews_json = "reviews.json"             # a person's rulings; start from sample/reviews.json
+holdout_brands = []                       # large or group firms you never email, for example ["Megacorp"]
+env_file = ".env"                         # DATAFORSEO_LOGIN, DATAFORSEO_PASSWORD, MILLIONVERIFIER_API_KEY, LEMLIST_API_KEY
+
+[market]
+location_code = 0          # REQUIRED: the DataForSEO location code of the COUNTRY (look it up in their locations list)
+language_code = "en"
+country = ""               # the country name, used as the second search keyword
+default_city = ""          # used when a row has no city
+
+[controls]
+# DataForSEO: a business you know is listed, with ONE profile panel (a bank's head office, a single-office firm)
+maps_positive_keyword = ""          # for example "<Bank name> Head Office <city>"
+maps_positive_name = ""             # the name its listing title must match
+maps_second_positive_keyword = ""   # optional: a second one, tried only when the first fails on Business Info
+maps_second_positive_name = ""
+maps_negative_keyword = "Zxqv Nonexistent Trading"   # invented; no listing may match it
+# MillionVerifier
+verify_known_good = ""              # REQUIRED: a live address you own; must come back "ok"
+verify_known_bad = "nobody@example.invalid"   # a domain that cannot exist; must come back "invalid"
+# lemlist
+lemlist_known_lead = ""             # an address that is a lead in your account; leave empty to skip the lead check
+# Website reader, optional
+crawl_site = ""                     # a site you own
+crawl_site_email = ""               # the address that site shows
+
+[lookup]
+maps_depth = 20
+retry_no_results = true
+max_wait_seconds = 540
+
+[crawl]
+max_pages = 8
+gap_seconds = 1.0
+timeout_seconds = 15
+
+[verify]
+max_wait_seconds = 540
+
+[names]
+place_words = []           # city, region and country words that never tell two firms apart
+
+# One block per campaign sector. name_pattern is a regular expression tried on the company name;
+# category_words are tried on the maps category. Leave out every block to switch the sector check off.
+[[sectors]]
+label = "Accounting"
+name_pattern = '\b(accounting|accountants?|bookkeeping|audit)\b'
+category_words = ["accounting", "accountant", "bookkeeping"]

@@ -1,0 +1,16 @@
+{
+  "_about": "Written by a person after reading 00-own-list-review.txt, 02-review-sheet.txt and 04-address-review.txt. Every entry carries its reason. Invented sample.",
+  "match": {},
+  "own_list": {},
+  "exclude_addresses": {
+    "studio@example.test": "the web agency that built the site, named in the footer"
+  },
+  "accepted_names": {
+    "petra.quill@example.com": {
+      "person": "Petra Quill",
+      "reason": "named with this mailto link on the team page"
+    }
+  },
+  "sector": {},
+  "display_name": {}
+}

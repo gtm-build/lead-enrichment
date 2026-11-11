@@ -1,0 +1,21 @@
+# keys and local settings
+.env
+.env.*
+settings.toml
+reviews.json
+!sample/reviews.json
+
+# run output: it holds real companies and addresses
+runs/
+lists/
+
+# logs, databases, caches
+*.log
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
