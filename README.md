@@ -137,4 +137,4 @@ Built with Claude Code.
 
 MIT. See [LICENSE](LICENSE).
 
-Last updated: 2026-11-11
+Last updated: 2026-12-02
